@@ -1,0 +1,60 @@
+
+<div class="empleados-container">
+
+  <div class="encabezado">
+    <div>
+      <h1>Gestión de empleados</h1>
+      <p>Administra los empleados registrados en el sistema.</p>
+    </div>
+
+    <button class="btn-primary">
+      + Nuevo empleado
+    </button>
+  </div>
+
+  <div class="contenido">
+
+    @if (cargando()) {
+      <p class="mensaje">Cargando empleados...</p>
+    }
+
+    @if (error()) {
+      <p class="mensaje error">{{ error() }}</p>
+    }
+
+    @if (!cargando() && !error()) {
+      @if (empleados().length > 0) {
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Correo electrónico</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (empleado of empleados(); track empleado.id) {
+              <tr>
+                <td>{{ empleado.id }}</td>
+                <td>{{ empleado.nombre }}</td>
+                <td>{{ empleado.email }}</td>
+                <td>
+                  <button class="btn-edit">Editar</button>
+                  <button class="btn-delete">Eliminar</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+      } @else {
+        <p class="mensaje">No hay empleados registrados.</p>
+      }
+    }
+
+  </div>
+
+</div>
