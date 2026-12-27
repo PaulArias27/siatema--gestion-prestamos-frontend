@@ -1,0 +1,71 @@
+
+<div class="formulario-container">
+
+  <div class="formulario-encabezado">
+    <h2>{{ empleado ? 'Editar empleado' : 'Registrar empleado' }}</h2>
+    <p>Completa la información del empleado.</p>
+  </div>
+
+  <form [formGroup]="formulario" (ngSubmit)="enviarFormulario()">
+
+    <div class="campo">
+      <label for="nombre">Nombre completo</label>
+
+      <input
+        id="nombre"
+        type="text"
+        formControlName="nombre"
+        placeholder="Ingrese el nombre completo"
+      />
+
+      @if (formulario.controls.nombre.touched && formulario.controls.nombre.invalid) {
+        <small class="error">
+          @if (formulario.controls.nombre.hasError('required')) {
+            El nombre es obligatorio.
+          } @else if (formulario.controls.nombre.hasError('maxlength')) {
+            El nombre no puede superar los 120 caracteres.
+          }
+        </small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="email">Correo electrónico</label>
+
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="ejemplo@correo.com"
+      />
+
+      @if (formulario.controls.email.touched && formulario.controls.email.invalid) {
+        <small class="error">
+          @if (formulario.controls.email.hasError('required')) {
+            El correo electrónico es obligatorio.
+          } @else if (formulario.controls.email.hasError('email')) {
+            Ingresa un correo electrónico válido.
+          } @else if (formulario.controls.email.hasError('maxlength')) {
+            El correo no puede superar los 150 caracteres.
+          }
+        </small>
+      }
+    </div>
+
+    <div class="acciones">
+      <button
+        type="button"
+        class="btn-cancelar"
+        (click)="cerrarFormulario()"
+      >
+        Cancelar
+      </button>
+
+      <button type="submit" class="btn-guardar">
+        {{ empleado ? 'Actualizar empleado' : 'Registrar empleado' }}
+      </button>
+    </div>
+
+  </form>
+
+</div>

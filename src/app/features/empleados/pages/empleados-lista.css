@@ -93,3 +93,71 @@ td {
 .error {
   color: #dc2626;
 }
+
+
+/* Modal de empleados */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-contenido {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 520px;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  animation: aparecer 0.2s ease-out;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .empleados-container {
+    padding: 16px;
+  }
+
+  .encabezado {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+
+  .contenido {
+    overflow-x: auto;
+  }
+
+  .modal-contenido {
+    padding: 20px;
+  }
+}
+
+.mensaje-error-modal {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+

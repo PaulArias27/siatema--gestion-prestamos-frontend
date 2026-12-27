@@ -7,7 +7,9 @@
       <p>Administra los empleados registrados en el sistema.</p>
     </div>
 
-    <button class="btn-primary">
+    <button
+      class="btn-primary"
+      (click)="abrirFormulario()">
       + Nuevo empleado
     </button>
   </div>
@@ -18,43 +20,77 @@
       <p class="mensaje">Cargando empleados...</p>
     }
 
-    @if (error()) {
-      <p class="mensaje error">{{ error() }}</p>
+    @if (mensajeErrorEliminacion()) {
+      <div class="mensaje-error-modal">
+        {{ mensajeErrorEliminacion() }}
+      </div>
     }
 
-    @if (!cargando() && !error()) {
-      @if (empleados().length > 0) {
+    @if (!cargando() && empleados().length > 0) {
 
-        <table>
-          <thead>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo electrónico</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (empleado of empleados(); track empleado.id) {
             <tr>
-              <th>ID</th>
-              <th>Nombre</th>
-              <th>Correo electrónico</th>
-              <th>Acciones</th>
+              <td>{{ empleado.id }}</td>
+              <td>{{ empleado.nombre }}</td>
+              <td>{{ empleado.email }}</td>
+              <td>
+                <button
+                  class="btn-edit"
+                  (click)="editarEmpleado(empleado)">
+                  Editar
+                </button>
+
+                <button
+                  class="btn-delete"
+                  [disabled]="eliminando()"
+                  (click)="eliminarEmpleado(empleado)">
+                  Eliminar
+                </button>
+              </td>
             </tr>
-          </thead>
+          }
+        </tbody>
+      </table>
 
-          <tbody>
-            @for (empleado of empleados(); track empleado.id) {
-              <tr>
-                <td>{{ empleado.id }}</td>
-                <td>{{ empleado.nombre }}</td>
-                <td>{{ empleado.email }}</td>
-                <td>
-                  <button class="btn-edit">Editar</button>
-                  <button class="btn-delete">Eliminar</button>
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-
-      } @else {
-        <p class="mensaje">No hay empleados registrados.</p>
-      }
+    } @else if (!cargando() && !error()) {
+      <p class="mensaje">No hay empleados registrados.</p>
     }
 
   </div>
 
 </div>
+
+@if (mostrarFormulario()) {
+
+  <div class="modal-overlay">
+
+    <div class="modal-contenido">
+
+      @if (error()) {
+        <div class="mensaje-error-modal">
+          {{ error() }}
+        </div>
+      }
+
+      <app-empleado-formulario
+        [empleado]="empleadoSeleccionado()"
+        (guardar)="guardarEmpleado($event)"
+        (cancelar)="cerrarFormulario()">
+      </app-empleado-formulario>
+
+    </div>
+
+  </div>
+
+}
